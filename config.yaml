@@ -1,0 +1,33 @@
+# Headline Harvester Configuration
+
+app:
+  name: "Headline Harvester Pro"
+  version: "2.0.0"
+  log_level: "INFO"
+
+scraping:
+  concurrency: 5
+  timeout: 30
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  retries: 3
+  rate_limit: 1.0  # Seconds between requests
+
+sources:
+  - name: "BBC News"
+    url: "https://feeds.bbci.co.uk/news/rss.xml"
+    type: "rss"
+  - name: "NY Times"
+    url: "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml"
+    type: "rss"
+  - name: "The Verge"
+    url: "https://www.theverge.com/rss/index.xml"
+    type: "rss"
+
+export:
+  output_dir: "data/output"
+  formats: ["json", "csv", "sqlite", "md"]
+  compress: true
+
+ai:
+  sentiment_enabled: true
+  summarization_enabled: false # Requires local LLM or API
